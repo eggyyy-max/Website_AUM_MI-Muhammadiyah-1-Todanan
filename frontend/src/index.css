@@ -24,3 +24,7 @@ footer { padding: 1rem; background: #eef5f0; font-size: .9rem; }
 .cari { display: flex; gap: .5rem; margin-bottom: 1rem; }
 .cari input { flex: 1; padding: .5rem; }
 .halaman { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 1.5rem 0; }
+.form { display: grid; gap: 1rem; max-width: 520px; }
+.form label { display: grid; gap: .25rem; }
+.form input, .form textarea { padding: .5rem; font: inherit; }
+.galat { color: #b00020; font-size: .9rem; }

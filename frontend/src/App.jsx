@@ -7,6 +7,7 @@ import LayananDetail from './pages/LayananDetail.jsx'
 import Berita from './pages/Berita.jsx'
 import BeritaDetail from './pages/BeritaDetail.jsx'
 import Agenda from './pages/Agenda.jsx'
+import Kontak from './pages/Kontak.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/berita" element={<Berita />} />
         <Route path="/berita/:slug" element={<BeritaDetail />} />
         <Route path="/agenda" element={<Agenda />} />
+        <Route path="/kontak" element={<Kontak />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
