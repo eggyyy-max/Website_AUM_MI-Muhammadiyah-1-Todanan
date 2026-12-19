@@ -21,3 +21,6 @@ footer { padding: 1rem; background: #eef5f0; font-size: .9rem; }
 .kartu { border: 1px solid #d6e2da; border-radius: 8px; padding: 1rem; }
 .kartu h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
 .kartu small { color: #5a6b60; }
+.cari { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.cari input { flex: 1; padding: .5rem; }
+.halaman { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 1.5rem 0; }
