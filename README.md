@@ -8,7 +8,7 @@ Tugas 2 Pemrograman Web berbasis Framework (TIF1336): website AUM dengan Django 
 
 | Nama | NIM |
 |---|---|
-| Gladiza Fauzura Ristadanti | L200240037 |
+| Gladiza Fauzura Ristadanty | L200240037 |
 | Adrian Ega Farrelio | L200240047 |
 
 ## 2. AUM yang Dipilih
