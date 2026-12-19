@@ -8,6 +8,9 @@ import Berita from './pages/Berita.jsx'
 import BeritaDetail from './pages/BeritaDetail.jsx'
 import Agenda from './pages/Agenda.jsx'
 import Kontak from './pages/Kontak.jsx'
+import Masuk from './pages/Masuk.jsx'
+import Kelola from './pages/Kelola.jsx'
+import RequireAuth from './components/RequireAuth.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -22,6 +25,8 @@ export default function App() {
         <Route path="/berita/:slug" element={<BeritaDetail />} />
         <Route path="/agenda" element={<Agenda />} />
         <Route path="/kontak" element={<Kontak />} />
+        <Route path="/masuk" element={<Masuk />} />
+        <Route path="/kelola" element={<RequireAuth><Kelola /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
