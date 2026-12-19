@@ -1,3 +1,14 @@
 body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; color: #1c2b22; }
 main { max-width: 960px; margin: auto; padding: 1rem; min-height: 60vh; }
 img { max-width: 100%; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem 1rem; background: #0b6b3a; color: white; }
+header img { width: 32px; vertical-align: middle; }
+nav a { color: white; margin-left: 1rem; text-decoration: none; }
+nav a.active { text-decoration: underline; }
+header button { display: none; }
+footer { padding: 1rem; background: #eef5f0; font-size: .9rem; }
+@media (max-width: 640px) {
+  header button { display: block; }
+  nav { display: none; width: 100%; }
+  nav.buka { display: grid; }
+}
