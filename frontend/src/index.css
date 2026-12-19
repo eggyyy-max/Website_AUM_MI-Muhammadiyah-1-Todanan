@@ -12,3 +12,12 @@ footer { padding: 1rem; background: #eef5f0; font-size: .9rem; }
   nav { display: none; width: 100%; }
   nav.buka { display: grid; }
 }
+.hero { padding: 1.5rem 0; }
+.hero img { border-radius: 8px; max-height: 320px; width: 100%; object-fit: cover; }
+.angka { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.angka div { flex: 1; min-width: 120px; background: #eef5f0; padding: 1rem; border-radius: 8px; text-align: center; }
+.angka strong { display: block; font-size: 1.8rem; color: #0b6b3a; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.kartu { border: 1px solid #d6e2da; border-radius: 8px; padding: 1rem; }
+.kartu h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.kartu small { color: #5a6b60; }
