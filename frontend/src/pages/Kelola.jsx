@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { authApi, keluar } from '../auth.js'
+import { Link } from 'react-router'
 
 export default function Kelola() {
   const [jumlah, setJumlah] = useState(null)
@@ -19,6 +20,7 @@ export default function Kelola() {
       <p>Selamat datang, pengelola.</p>
       {galat && <p role="alert" className="galat">Data tidak bisa dimuat.</p>}
       {jumlah !== null && <p>Pesan masuk: <strong>{jumlah}</strong></p>}
+      <p><Link to="/kelola/berita">Kelola berita</Link></p>
       <button onClick={keluar}>Keluar</button>
     </>
   )

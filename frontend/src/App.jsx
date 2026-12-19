@@ -10,6 +10,8 @@ import Agenda from './pages/Agenda.jsx'
 import Kontak from './pages/Kontak.jsx'
 import Masuk from './pages/Masuk.jsx'
 import Kelola from './pages/Kelola.jsx'
+import KelolaBerita from './pages/KelolaBerita.jsx'
+import KelolaBeritaForm from './pages/KelolaBeritaForm.jsx'
 import RequireAuth from './components/RequireAuth.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -27,6 +29,9 @@ export default function App() {
         <Route path="/kontak" element={<Kontak />} />
         <Route path="/masuk" element={<Masuk />} />
         <Route path="/kelola" element={<RequireAuth><Kelola /></RequireAuth>} />
+        <Route path="/kelola/berita" element={<RequireAuth><KelolaBerita /></RequireAuth>} />
+        <Route path="/kelola/berita/baru" element={<RequireAuth><KelolaBeritaForm /></RequireAuth>} />
+        <Route path="/kelola/berita/:id/ubah" element={<RequireAuth><KelolaBeritaForm /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
