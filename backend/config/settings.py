@@ -132,7 +132,7 @@ import dj_database_url
 
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 if not DEBUG:
-    SECRET_KEY = os.environ.get("SECRET_KEY") or SECRET_KEY
+    SECRET_KEY = os.environ["SECRET_KEY"]  # wajib di produksi
 
 
 def daftar(nama, bawaan=""):
