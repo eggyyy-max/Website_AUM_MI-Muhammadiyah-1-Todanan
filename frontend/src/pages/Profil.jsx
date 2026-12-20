@@ -1,9 +1,11 @@
 import { useApi } from '../api.js'
 import Status from '../components/Status.jsx'
+import { useJudul } from '../useJudul.js'
 
 export default function Profil() {
   const profil = useApi('/api/profil/')
   const pengurus = useApi('/api/pengurus/')
+  useJudul('Profil', 'Profil, visi, misi, serta pimpinan dan guru MI Muhammadiyah 01 Todanan.')
 
   if (profil.loading || profil.error) return <Status {...profil} />
   const p = profil.data

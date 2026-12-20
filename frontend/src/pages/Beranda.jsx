@@ -3,12 +3,14 @@ import { useApi } from '../api.js'
 import Kartu from '../components/Kartu.jsx'
 import Status from '../components/Status.jsx'
 import { tanggal } from '../utils.js'
+import { useJudul } from '../useJudul.js'
 
 export default function Beranda() {
   const profil = useApi('/api/profil/')
   const layanan = useApi('/api/layanan/')
   const berita = useApi('/api/berita/')
   const agenda = useApi('/api/agenda/?waktu=akan-datang')
+  useJudul('Beranda', 'Beranda website MI Muhammadiyah 01 Todanan: visi, program, berita terbaru, dan agenda.')
 
   if (profil.loading || profil.error) return <Status {...profil} />
   const p = profil.data

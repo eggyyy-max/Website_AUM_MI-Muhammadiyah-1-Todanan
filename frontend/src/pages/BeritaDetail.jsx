@@ -3,12 +3,14 @@ import { useApi } from '../api.js'
 import Kartu from '../components/Kartu.jsx'
 import Status from '../components/Status.jsx'
 import { tanggal } from '../utils.js'
+import { useJudul } from '../useJudul.js'
 import NotFound from './NotFound.jsx'
 
 export default function BeritaDetail() {
   const { slug } = useParams()
   const { data, loading, error } = useApi(`/api/berita/${slug}/`)
   const lain = useApi('/api/berita/')
+  useJudul(data?.judul ?? 'Berita', data?.ringkasan)
 
   if (error?.status === 404) return <NotFound />
   if (loading || error) return <Status loading={loading} error={error} />

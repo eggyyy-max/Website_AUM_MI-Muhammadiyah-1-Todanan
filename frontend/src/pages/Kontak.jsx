@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { api, useApi } from '../api.js'
 import Status from '../components/Status.jsx'
+import { useJudul } from '../useJudul.js'
 
 const AWAL = { nama: '', email: '', subjek: '', pesan: '' }
 
 export default function Kontak() {
   const profil = useApi('/api/profil/')
+  useJudul('Kontak', 'Alamat, email, dan formulir kontak MI Muhammadiyah 01 Todanan.')
   const [isi, setIsi] = useState(AWAL)
   const [galat, setGalat] = useState({})
   const [status, setStatus] = useState('') // '', 'kirim', 'sukses'

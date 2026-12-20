@@ -2,6 +2,7 @@ import { useApi } from '../api.js'
 import Kartu from '../components/Kartu.jsx'
 import Status from '../components/Status.jsx'
 import { tanggal } from '../utils.js'
+import { useJudul } from '../useJudul.js'
 
 function Daftar({ judul, path, kosong }) {
   const { data, loading, error } = useApi(path)
@@ -20,6 +21,7 @@ function Daftar({ judul, path, kosong }) {
 }
 
 export default function Agenda() {
+  useJudul('Agenda', 'Agenda kegiatan MI Muhammadiyah 01 Todanan.')
   return (
     <>
       <h1>Agenda</h1>

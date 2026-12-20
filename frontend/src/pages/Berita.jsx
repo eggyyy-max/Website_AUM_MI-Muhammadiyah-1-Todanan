@@ -4,6 +4,7 @@ import { useApi } from '../api.js'
 import Kartu from '../components/Kartu.jsx'
 import Status from '../components/Status.jsx'
 import { tanggal } from '../utils.js'
+import { useJudul } from '../useJudul.js'
 
 const UKURAN = 6
 
@@ -15,6 +16,7 @@ export default function Berita() {
   const { data, loading, error } = useApi(
     `/api/berita/?page=${halaman}&search=${encodeURIComponent(q)}`,
   )
+  useJudul('Berita', 'Berita dan kegiatan terbaru MI Muhammadiyah 01 Todanan.')
   const totalHalaman = data ? Math.ceil(data.count / UKURAN) : 1
 
   const cari = (e) => {
