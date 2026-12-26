@@ -25,12 +25,12 @@ Tugas 2 Pemrograman Web berbasis Framework (TIF1336): website AUM dengan Django 
 | Data | Sumber | Tanggal diambil | Pemberi izin / catatan |
 |---|---|---|---|
 | Profil | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
-| Sejarah | [ISI] | [ISI] | [ISI] |
+| Sejarah | Belum tersedia | - | Belum tersedia |
 | Visi dan misi | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
-| Pimpinan dan guru | [ISI] | [ISI] | [ISI] |
+| Pimpinan dan guru | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) (CEK) | 5 Desember 2026 (CEK) | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 | Program | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 | Berita | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 7 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
-| Agenda | [ISI] | [ISI] | [ISI] |
+| Agenda | Disusun dari dokumen berita dari Kepala Sekolah (CEK) | 7 Desember 2026 (CEK) | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 | Foto | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 
 Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0.
@@ -41,9 +41,9 @@ Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Comm
 |---|---|
 | Nama lengkap | MI Muhammadiyah 1 Todanan |
 | Nama singkat | MI MUTO |
-| Tagline | [ISI] |
-| Tentang | [ISI] |
-| Sejarah | [ISI] |
+| Tagline | Belum tersedia |
+| Tentang | Belum tersedia |
+| Sejarah | Belum tersedia |
 | Visi | RCTI WALI ( RELIGIUS, cerdas, terampil, INOVATIF, dan berwawasan lingkungan) |
 | Misi | 1. Mewujudkan lembaga pendidikan YANG islami
 2. MENCETAK GENERASI yang berprestasi
@@ -51,40 +51,65 @@ Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Comm
 4. Mewujudkan madrasah yang hijau, berbudaya, dan berwawasan lingkungan |
 | Alamat | Jl.Raya Pule - Todanan, Todanan, Blora, Jawa Tengah, 58256 |
 | Telepon resmi | - |
-| Email resmi | [ISI] |
-| Jam layanan | [ISI] |
+| Email resmi | mimtdn@yahoo.com |
+| Jam layanan | Belum tersedia |
 
 ## 5. Pimpinan Madrasah
 
 | Nama | Jabatan | Periode |
 |---|---|---|
 | Siti Zulaikah, S.Ag. | Kepala Madrasah | 2024-Sekarang |
+| Sri Hidayati, S.Pd. | Sekretaris program | - |
+| Siti Rodhiyah, S.Pd.I. | Bendahara program | - |
+| Siti Muntiah, S.Pd. | Koordinator Agama | - |
+| Pasdi, S.Pd. | Koordinator Olahraga | - |
+| Amik Khoriah, S.Pd. | Koordinator Kesenian | - |
+| Tutik Indraswati, S.Pd. | Koordinator Kepanduan | - |
 
 ## 6. Layanan dan Program
 
 | Program | Keterangan |
 |---|---|
-| [ISI] | [ISI] |
+| Hizbul Wathan | Mengembangkan kedisiplinan, kemandirian, kepemimpinan, dan kerja sama. |
+| Bola Voli | Mengembangkan kemampuan olahraga, kerja sama tim, dan sportivitas. |
+| Sepak Bola | Melatih keterampilan bermain sepak bola, kebugaran, dan kekompakan. |
+| Tapak Suci | Membentuk keterampilan bela diri, kedisiplinan, dan keberanian. |
+| Drum Band | Mengembangkan musikalitas, kreativitas, dan kekompakan. |
+| Seni Tari | Mengembangkan kreativitas dan apresiasi seni budaya. |
+| Desain | Mengembangkan kreativitas dan keterampilan desain. |
+| Baca Tulis Al-Qur'an | Meningkatkan kemampuan membaca dan menulis Al-Qur'an. |
+| Tartil | Melatih kemampuan membaca Al-Qur'an dengan baik dan benar. |
+| Matematika dan IPAS | Mengembangkan kemampuan berpikir logis, kritis, dan pemecahan masalah. |
 
 ## 7. Berita, Agenda, dan Tautan
 
 | Jenis | Judul | Waktu | Tempat / tautan |
 |---|---|---|---|
-| Berita | [ISI] | [ISI] | [ISI] |
-| Agenda | [ISI] | [ISI] | [ISI] |
+| Berita | MATAMUDA sebagai Bentuk Penyambutan dan Pengenalan Murid Baru | 13 Juli 2026 | - |
+| Berita | Sosialisasi Program Kerja Tahun Ajaran 2026/2027 | 17 Juli 2026 | - |
+| Berita | Seminar Parenting: Peran Orang Tua dan Guru dalam Membentuk Karakter Anak di Era Digital | 17 Juli 2026 | - |
+| Berita | Kemah Ceria Pandu Athfal Kwarcab Hizbul Wathan Todanan | 14 Agustus 2026 | - |
+| Berita | Raih Juara 3 IPAS OMI Tingkat Kabupaten Blora, Siswa MI MUTO Melaju ke Tingkat Provinsi | 9 September 2026 | - |
+| Berita | Dua Siswa MI MUTO Lolos ke Tingkat Provinsi Lomba OSMJT V | 23 September 2026 | - |
+| Agenda | MATAMUDA | 13-16 Juli 2026 | MI MUTO |
+| Agenda | Sosialisasi Program Kerja | 17 Juli 2026 | Gedung PCM Todanan |
+| Agenda | Seminar Parenting | 17 Juli 2026 | Gedung PCM Todanan |
+| Agenda | Kemah Ceria Pandu Athfal | 14-16 Agustus 2026 | SMK Muhammadiyah Todanan |
+| Agenda | Seleksi OMI Kabupaten | 9 September 2026 | MTsN Blora |
+| Agenda | Babak Penyisihan OSMJT V | 10 September 2026 | Wilayah Blora |
 | Tautan | PP Muhammadiyah | | https://muhammadiyah.or.id |
-| Tautan | PCM/PDM induk | | [ISI] |
+| Tautan | PCM/PDM induk | | Belum tersedia |
 
 ## 8. Kontribusi Anggota
 
 | Anggota | Pekerjaan |
 |---|---|
-| Adrian Ega Farrelio | [ISI] |
-| [ISI anggota 2] | [ISI] |
+| Adrian Ega Farrelio | Backend Django REST Framework (model, API, admin, test), command seed_data, login dan dashboard /kelola (CRUD berita, pesan), Dockerfile backend, compose.yaml, object storage dan deploy backend, GitHub Actions |
+| Gladiza Fauzura Ristadanty | Frontend React: React Router dan halaman 404, layout, helper API, halaman Beranda, Profil, Program, Berita (pencarian dan paginasi), detail Berita, Agenda, Kontak, judul halaman dan meta deskripsi, Dockerfile frontend, deploy frontend, README |
 
 ## 9. Kode yang Dipakai Ulang dari Tugas 1
 
-[ISI bagian dan link repo, atau "Tidak ada"]
+Tidak ada.
 
 ## 10. Arsitektur
 
