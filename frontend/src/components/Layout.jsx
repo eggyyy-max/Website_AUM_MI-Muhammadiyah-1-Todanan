@@ -57,6 +57,7 @@ export default function Layout({ children }) {
         {children}
       </main>
 
+<<<<<<< Updated upstream
       {/* FOOTER */}
       <footer className="bg-blue-950 text-white py-8 mt-10">
         <div className="max-w-7xl mx-auto px-6 text-center">
@@ -83,6 +84,27 @@ export default function Layout({ children }) {
           </p>
 
         </div>
+=======
+      <footer>
+        <h2 style={{ color: 'white' }}>MI Muhammadiyah 01 Todanan</h2>
+        <p>Jl. Raya Pule - Todanan, Blora</p>
+        <p>Email: mimtdn@yahoo.com</p>
+        <p>Madrasah yang religius, cerdas, terampil, inovatif, dan berwawasan lingkungan.</p>
+        <p>
+          {tautan?.map((t) => (
+            <a key={t.id} href={t.url} target="_blank" rel="noreferrer">{t.nama}{' '}</a>
+          ))}
+        </p>
+        <hr style={{ borderColor: '#49698D' }} />
+        <p>
+          Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework,
+          bukan website resmi MI Muhammadiyah 01 Todanan.
+        </p>
+        <p>
+          Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis,
+          via Wikimedia Commons, lisensi CC BY-SA 4.0
+        </p>
+>>>>>>> Stashed changes
       </footer>
 
     </div>
