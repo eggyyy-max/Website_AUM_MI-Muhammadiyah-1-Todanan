@@ -1,6 +1,6 @@
 from django.contrib.auth.models import User
 from rest_framework.test import APITestCase
-from .models import Berita, Pesan
+from .models import Berita, Pesan, Profil
 
 
 class ApiTest(APITestCase):
@@ -31,3 +31,7 @@ class ApiTest(APITestCase):
             res = self.client.post("/api/kelola/berita/", {"judul": "J", "isi": "i"},
                                    HTTP_AUTHORIZATION=f"Bearer {token}")
             self.assertEqual(res.status_code, kode)
+
+    def test_profil_200(self):
+        Profil.objects.create(nama="MI Uji", nama_singkat="MI", jenis="AUM", visi="v", misi="m")
+        self.assertEqual(self.client.get("/api/profil/").status_code, 200)
