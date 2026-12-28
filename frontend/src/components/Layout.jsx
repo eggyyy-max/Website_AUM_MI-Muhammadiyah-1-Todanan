@@ -12,54 +12,79 @@ export default function Layout({ children }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
+
+      {/* NAVBAR */}
       <header className="bg-white shadow-md sticky top-0 z-50">
-        <nav className="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+
+          {/* LOGO DAN NAMA SEKOLAH */}
           <a href="/" className="flex items-center gap-3">
             <img
               src="/Muhammadiyah.svg"
               alt="Logo Muhammadiyah"
-              className="w-12 h-12 object-contain"
+              className="w-14 h-14 object-contain"
             />
+
             <div>
-              <h1 className="text-lg font-bold text-blue-900">
+              <h1 className="text-xl font-bold text-blue-900">
                 MI Muhammadiyah 01 Todanan
               </h1>
-              <p className="text-xs text-blue-600">
+
+              <p className="text-sm text-blue-600">
                 Islami, Cerdas, Berprestasi
               </p>
             </div>
           </a>
 
-          <div className="flex flex-wrap items-center gap-4">
+          {/* MENU NAVIGASI */}
+          <div className="flex flex-wrap items-center gap-5">
             {menus.map((menu) => (
               <a
                 key={menu.path}
                 href={menu.path}
-                className="font-medium text-gray-600 hover:text-blue-700 transition"
+                className="font-semibold text-gray-700 hover:text-blue-700 transition duration-300"
               >
                 {menu.name}
               </a>
             ))}
           </div>
+
         </nav>
       </header>
 
-      <main className="flex-grow">{children}</main>
+      {/* KONTEN HALAMAN */}
+      <main className="flex-grow">
+        {children}
+      </main>
 
+      {/* FOOTER */}
       <footer className="bg-blue-950 text-white py-8 mt-10">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="font-bold text-lg">
-            MI Muhammadiyah 01 Todanan
-          </h2>
-          <p className="text-blue-200 text-sm mt-1">
+
+          <div className="flex justify-center items-center gap-3 mb-3">
+            <img
+              src="/Muhammadiyah.svg"
+              alt="Logo Muhammadiyah"
+              className="w-10 h-10 object-contain"
+            />
+
+            <h2 className="font-bold text-lg">
+              MI Muhammadiyah 01 Todanan
+            </h2>
+          </div>
+
+          <p className="text-blue-200 text-sm">
             Islami, Cerdas, Berprestasi
           </p>
-          <p className="text-blue-300 text-xs mt-3">
+
+          <p className="text-blue-300 text-xs mt-4">
             © {new Date().getFullYear()} MI Muhammadiyah 01 Todanan.
             All Rights Reserved.
           </p>
+
         </div>
       </footer>
+
     </div>
   );
 }
