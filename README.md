@@ -27,10 +27,10 @@ Tugas 2 Pemrograman Web berbasis Framework (TIF1336): website AUM dengan Django 
 | Profil | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 | Sejarah | Belum tersedia | - | Belum tersedia |
 | Visi dan misi | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
-| Pimpinan dan guru | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) (CEK) | 5 Desember 2026 (CEK) | Siti Zulaikah, S.Ag (Kepala Madrasah) |
+| Pimpinan dan guru | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 | Program | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 | Berita | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 7 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
-| Agenda | Disusun dari dokumen berita dari Kepala Sekolah (CEK) | 7 Desember 2026 (CEK) | Siti Zulaikah, S.Ag (Kepala Madrasah) |
+| Agenda | Disusun dari dokumen berita dari Kepala Sekolah | 7 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 | Foto | Dokumen resmi dari Kepala Sekolah (file DOC/PDF) | 5 Desember 2026 | Siti Zulaikah, S.Ag (Kepala Madrasah) |
 
 Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0.
@@ -113,8 +113,6 @@ Tidak ada.
 
 ## 10. Arsitektur
 
-Rancangan; platform dan domain diisi setelah deploy.
-
 ```mermaid
 flowchart LR
     B[Browser] --> FE["Frontend: Vite + React"]
@@ -150,11 +148,29 @@ npm run dev
 - Dokumentasi API: http://127.0.0.1:8000/api/docs/
 - Test: `uv run python manage.py test` (di folder `backend`)
 
-Perintah data awal (`seed_data`) belum tersedia.
+Isi data awal (di folder `backend`): `uv run --env-file .env python manage.py seed_data`
 
 ## 12. Cara Menjalankan dengan Docker
 
-Belum tersedia.
+Prasyarat: Docker Desktop. Jalankan dari folder utama:
+
+bash
+docker compose up --build
+
+
+Setelah semua service jalan, buka terminal kedua:
+
+bash
+docker compose exec api python manage.py seed_data
+docker compose exec api python manage.py createsuperuser
+
+
+- Website: http://localhost:3000
+- API: http://localhost:8000/api/
+- Dokumentasi API: http://localhost:8000/api/docs/
+- Admin: http://localhost:8000/admin/
+
+Menghentikan: `docker compose down` (data tetap tersimpan di volume).
 
 ## 13. Deployment Produksi
 
@@ -190,7 +206,10 @@ Variabel object storage ditambahkan setelah layanannya dipilih.
 
 ## 16. Penyimpanan Token
 
-Belum diterapkan. Tempat penyimpanan token, risikonya, dan perilaku saat kedaluwarsa akan ditulis setelah dashboard `/kelola` dibuat.
+- Tempat: access token dan refresh token JWT disimpan di `sessionStorage` browser.
+- Risiko: token bisa dibaca JavaScript, sehingga bisa dicuri jika ada celah XSS. Tombol keluar hanya menghapus token di browser, tidak membatalkannya di server.
+- Kedaluwarsa: access token berlaku 5 menit. Jika API membalas 401, frontend meminta access token baru dengan refresh token (berlaku 1 hari), lalu mengulang request. Jika gagal, token dihapus dan pengguna diarahkan ke `/masuk`.
+- Token juga hilang saat tab ditutup.
 
 Akun demo staf dikirim terpisah ke dosen.
 
