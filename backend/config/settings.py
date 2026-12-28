@@ -157,3 +157,23 @@ TIME_ZONE = "Asia/Jakarta"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+# Object storage (S3 compatible). Tanpa S3_BUCKET, file disimpan di disk lokal.
+if os.environ.get("S3_BUCKET"):
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                "bucket_name": os.environ["S3_BUCKET"],
+                "endpoint_url": os.environ["S3_ENDPOINT_URL"],
+                "region_name": os.environ.get("S3_REGION", "auto"),
+                "access_key": os.environ["S3_ACCESS_KEY"],
+                "secret_key": os.environ["S3_SECRET_KEY"],
+                "custom_domain": os.environ.get("S3_PUBLIC_DOMAIN") or None,
+                "querystring_auth": False,
+                "file_overwrite": False,
+                "signature_version": "s3v4",
+            },
+        },
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
