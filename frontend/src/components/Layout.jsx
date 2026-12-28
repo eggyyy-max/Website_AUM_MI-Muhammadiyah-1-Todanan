@@ -1,93 +1,65 @@
-import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router'
-import { useApi } from '../api.js'
+import React from "react";
 
-const menu = [
-  ['/', 'Beranda'],
-  ['/profil', 'Profil'],
-  ['/layanan', 'Program'],
-  ['/berita', 'Berita'],
-  ['/agenda', 'Agenda'],
-  ['/kontak', 'Kontak']
-]
-
-export default function Layout() {
-  const [buka, setBuka] = useState(false)
-  const { data: tautan } = useApi('/api/tautan/')
+export default function Layout({ children }) {
+  const menus = [
+    { name: "Beranda", path: "/" },
+    { name: "Profil", path: "/profil" },
+    { name: "Layanan", path: "/layanan" },
+    { name: "Berita", path: "/berita" },
+    { name: "Agenda", path: "/agenda" },
+    { name: "Kontak", path: "/kontak" },
+  ];
 
   return (
-    <>
-      <header>
-        <strong>
-          <img src="/muhammadiyah.svg" alt="Logo Muhammadiyah" />
-          MI MUHAMMADIYAH 01 TODANAN
-        </strong>
+    <div className="min-h-screen flex flex-col bg-slate-50">
+      <header className="bg-white shadow-md sticky top-0 z-50">
+        <nav className="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+          <a href="/" className="flex items-center gap-3">
+            <img
+              src="/Muhammadiyah.svg"
+              alt="Logo Muhammadiyah"
+              className="w-12 h-12 object-contain"
+            />
+            <div>
+              <h1 className="text-lg font-bold text-blue-900">
+                MI Muhammadiyah 01 Todanan
+              </h1>
+              <p className="text-xs text-blue-600">
+                Islami, Cerdas, Berprestasi
+              </p>
+            </div>
+          </a>
 
-        <button
-          onClick={() => setBuka(!buka)}
-          aria-expanded={buka}
-          aria-label="Buka menu navigasi"
-        >
-          ☰ Menu
-        </button>
-
-        <nav className={buka ? 'buka' : ''}>
-          {menu.map(([to, teks]) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              onClick={() => setBuka(false)}
-            >
-              {teks}
-            </NavLink>
-          ))}
+          <div className="flex flex-wrap items-center gap-4">
+            {menus.map((menu) => (
+              <a
+                key={menu.path}
+                href={menu.path}
+                className="font-medium text-gray-600 hover:text-blue-700 transition"
+              >
+                {menu.name}
+              </a>
+            ))}
+          </div>
         </nav>
       </header>
 
-      <main>
-        <Outlet />
-      </main>
+      <main className="flex-grow">{children}</main>
 
-      <footer>
-        <h2 style={{ color: 'white' }}>
-          MI Muhammadiyah 01 Todanan
-        </h2>
-
-        <p>
-          Jl. Raya Pule - Todanan, Blora
-        </p>
-
-        <p>
-          Madrasah yang religius, cerdas, terampil,
-          inovatif, dan berwawasan lingkungan.
-        </p>
-
-        <p>
-          {tautan?.map((t) => (
-            <a
-              key={t.id}
-              href={t.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t.nama}{' '}
-            </a>
-          ))}
-        </p>
-
-        <hr style={{ borderColor: '#49698D' }} />
-
-        <p>
-          © {new Date().getFullYear()} MI Muhammadiyah 01 Todanan.
-          All Rights Reserved.
-        </p>
-
-        <p>
-          Website ini dibuat untuk tugas kuliah
-          Pemrograman Web berbasis Framework.
-        </p>
+      <footer className="bg-blue-950 text-white py-8 mt-10">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <h2 className="font-bold text-lg">
+            MI Muhammadiyah 01 Todanan
+          </h2>
+          <p className="text-blue-200 text-sm mt-1">
+            Islami, Cerdas, Berprestasi
+          </p>
+          <p className="text-blue-300 text-xs mt-3">
+            © {new Date().getFullYear()} MI Muhammadiyah 01 Todanan.
+            All Rights Reserved.
+          </p>
+        </div>
       </footer>
-    </>
-  )
+    </div>
+  );
 }
