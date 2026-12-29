@@ -10,7 +10,11 @@ DEBUG = os.environ.get("DEBUG", "True") == "True"
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    *[x for x in os.environ.get("ALLOWED_HOSTS", "").split(",") if x],
+    *[
+        x.strip()
+        for x in os.environ.get("ALLOWED_HOSTS", "").split(",")
+        if x.strip()
+    ],
 ]
 
 INSTALLED_APPS = [
@@ -66,16 +70,16 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
     },
     {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"
     },
     {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"
     },
     {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"
     },
 ]
 
@@ -96,6 +100,7 @@ MAILERS = {
     },
 }
 
+
 def daftar(nama, bawaan=""):
     return [
         x.strip()
@@ -103,13 +108,19 @@ def daftar(nama, bawaan=""):
         if x.strip()
     ]
 
+
+# CORS: alamat lokal dan website produksi
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "https://mimuhammadiyah1todanan.site",
+    "https://www.mimuhammadiyah1todanan.site",
 ]
 
 CSRF_TRUSTED_ORIGINS = daftar("CSRF_TRUSTED_ORIGINS")
 
+
+# Django REST Framework
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
@@ -120,7 +131,8 @@ REST_FRAMEWORK = {
     },
 }
 
-# Object storage (S3 compatible).
+
+# Object storage (S3 compatible)
 # Tanpa S3_BUCKET, file disimpan di disk lokal.
 if os.environ.get("S3_BUCKET"):
     STORAGES = {
