@@ -509,3 +509,43 @@ footer strong {
     padding: 8px;
   }
 }
+
+/* KECILKAN HEADER */
+header { padding: 8px 6%; }
+
+header > nav.max-w-7xl {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header > nav.max-w-7xl > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: none !important;
+}
+
+header > nav.max-w-7xl > a img { width: 36px; height: 36px; }
+header > nav.max-w-7xl h1 { margin: 0; font-size: 1rem; }
+header > nav.max-w-7xl > a p { display: none; }
+
+header > nav.max-w-7xl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+header > nav.max-w-7xl a[aria-current="page"]:not(:first-child) {
+  color: var(--blue);
+  background: var(--light-blue);
+}
+
+@media (max-width: 768px) {
+  header > nav.max-w-7xl > div { width: 100%; flex-direction: column; }
+  header > nav.max-w-7xl > div.hidden { display: none; }
+}
