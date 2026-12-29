@@ -26,10 +26,16 @@ export default function Beranda() {
 
   return (
     <>
-      <section className="hero">
-        {p.hero && (
-          <img src={p.hero} alt="Madrasah MI Muhammadiyah 01 Todanan" />
-        )}
+      <section
+        className={p.hero ? 'hero hero-foto' : 'hero'}
+        style={
+          p.hero
+            ? {
+                backgroundImage: `linear-gradient(120deg, rgba(18,59,112,.85), rgba(36,116,198,.5)), url("${p.hero}")`,
+              }
+            : undefined
+        }
+      >
 
         <h1>Selamat Datang di {p.nama}</h1>
 
