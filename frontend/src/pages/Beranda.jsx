@@ -5,6 +5,32 @@ import Kartu from '../components/Kartu.jsx'
 import Status from '../components/Status.jsx'
 import { tanggal } from '../utils.js'
 
+// Ikon garis sederhana untuk kartu angka (urutan: siswa, guru, tahun berdiri)
+const IKON = [
+  <>
+    <path d="M22 10 12 5 2 10l10 5 10-5z" />
+    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+  </>,
+  <>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+    <path d="M15 5h7v9h-4" />
+  </>,
+  <>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M3 10h18M8 3v4M16 3v4" />
+  </>,
+]
+
+function Ikon({ nama }) {
+  return (
+    <svg className="angka-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {IKON[nama % IKON.length]}
+    </svg>
+  )
+}
+
 export default function Beranda() {
   const profil = useApi('/api/profil/')
   const layanan = useApi('/api/layanan/')
@@ -27,66 +53,34 @@ export default function Beranda() {
   return (
     <>
       <section
-        className={p.hero ? 'hero hero-foto' : 'hero'}
-        style={
-          p.hero
-            ? {
-                backgroundImage: `linear-gradient(120deg, rgba(18,59,112,.85), rgba(36,116,198,.5)), url("${p.hero}")`,
-              }
-            : undefined
-        }
+        className={p.hero ? 'hero-penuh ada-foto' : 'hero-penuh'}
+        style={p.hero ? { '--foto': `url("${p.hero}")` } : undefined}
       >
+        <div className="hero-isi">
+          <div className="hero-kartu">
+            <h1>Selamat Datang di {p.nama}</h1>
 
-        <h1>Selamat Datang di {p.nama}</h1>
+            <p>
+              {p.tagline ||
+                'Membangun generasi Islami yang cerdas, terampil, inovatif, dan berkemajuan.'}
+            </p>
 
-        <p>
-          {p.tagline ||
-            'Membangun generasi Islami yang cerdas, terampil, inovatif, dan berkemajuan.'}
-        </p>
+            <p className="hero-visi">{p.visi}</p>
 
-        <p>
-          <strong>{p.visi}</strong>
-        </p>
-
-        <div style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '12px',
-          marginTop: '20px'
-        }}>
-          <Link
-            to="/profil"
-            style={{
-              background: 'white',
-              color: '#123B70',
-              padding: '11px 22px',
-              borderRadius: '8px',
-              fontWeight: 700
-            }}
-          >
-            Profil Madrasah →
-          </Link>
-
-          <Link
-            to="/berita"
-            style={{
-              color: 'white',
-              border: '1px solid white',
-              padding: '10px 22px',
-              borderRadius: '8px',
-              fontWeight: 600
-            }}
-          >
-            Lihat Berita
-          </Link>
+            <div className="hero-tombol">
+              <Link to="/profil" className="tombol tombol-putih">Profil Madrasah →</Link>
+              <Link to="/berita" className="tombol tombol-garis">Lihat Berita</Link>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="angka">
-        {angka.map(([label, nilai]) => (
+        {angka.map(([label, nilai], i) => (
           <div key={label}>
             <strong>{nilai}</strong>
             <span>{label}</span>
+            <Ikon nama={i} />
           </div>
         ))}
       </section>
