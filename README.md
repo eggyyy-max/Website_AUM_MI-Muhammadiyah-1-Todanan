@@ -125,30 +125,51 @@ flowchart LR
 
 Prasyarat: Git, Python 3.12+, uv, dan Node.js LTS.
 
-```bash
-git clone https://github.com/eggyyy-max/Website_AUM_MI-Muhammadiyah-1-Todanan.git
-cd Website_AUM_MI-Muhammadiyah-1-Todanan/backend
-cp .env.example .env    # isi DEBUG=True
+Menjalankan Backend
+
+Buka terminal dari folder utama proyek:
+
+cd backend
+Copy-Item .env.example .env
+
+Atur konfigurasi pada file .env, khususnya DEBUG=True untuk pengembangan lokal.
+
+Kemudian jalankan:
+
 uv sync
 uv run --env-file .env python manage.py migrate
+uv run --env-file .env python manage.py seed_data
 uv run --env-file .env python manage.py createsuperuser
-uv run --env-file .env python manage.py runserver
-```
+uv run --env-file .env python manage.py runserver 8001
 
-Terminal kedua, dari folder utama:
+Menjalankan Frontend
 
-```bash
+Buka terminal kedua dari folder utama proyek:
+
 cd frontend
 npm install
+
+Pastikan file frontend/.env berisi:
+
+VITE_API_URL=http://localhost:8001
+
+Kemudian jalankan:
+
 npm run dev
-```
 
-- Website: http://localhost:5173
-- Admin: http://127.0.0.1:8000/admin/
-- Dokumentasi API: http://127.0.0.1:8000/api/docs/
-- Test: `uv run python manage.py test` (di folder `backend`)
+Alamat akses lokal:
 
-Isi data awal (di folder `backend`): `uv run --env-file .env python manage.py seed_data`
+Website: http://localhost:5173
+
+Admin: http://127.0.0.1:8001/admin/
+
+Dokumentasi API: http://127.0.0.1:8001/api/docs/
+
+API: http://127.0.0.1:8001/api/
+
+Menjalankan pengujian (dari folder backend):
+
+uv run --env-file .env python manage.py test
 
 ## 12. Cara Menjalankan dengan Docker
 
